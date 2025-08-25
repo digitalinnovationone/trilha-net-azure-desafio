@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "trilha-net-azure-desafio", "trilha-net-azure-desafio.csproj", "{826D8263-98D8-70C0-4474-E4854598B66B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{826D8263-98D8-70C0-4474-E4854598B66B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{826D8263-98D8-70C0-4474-E4854598B66B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{826D8263-98D8-70C0-4474-E4854598B66B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{826D8263-98D8-70C0-4474-E4854598B66B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {452F9461-6CA6-4728-AE03-F556616C9094}
+	EndGlobalSection
+EndGlobal

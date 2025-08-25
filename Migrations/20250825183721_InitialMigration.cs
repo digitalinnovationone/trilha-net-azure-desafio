@@ -5,8 +5,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace trilha_net_azure_desafio.Migrations
 {
-    public partial class Initial : Migration
+    /// <inheritdoc />
+    public partial class InitialMigration : Migration
     {
+        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
@@ -20,7 +22,7 @@ namespace trilha_net_azure_desafio.Migrations
                     Ramal = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     EmailProfissional = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Departamento = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Salario = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    Salario = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                     DataAdmissao = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: true)
                 },
                 constraints: table =>
@@ -29,6 +31,7 @@ namespace trilha_net_azure_desafio.Migrations
                 });
         }
 
+        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(

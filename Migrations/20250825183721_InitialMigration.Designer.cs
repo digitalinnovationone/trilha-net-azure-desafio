@@ -12,17 +12,18 @@ using TrilhaNetAzureDesafio.Context;
 namespace trilha_net_azure_desafio.Migrations
 {
     [DbContext(typeof(RHContext))]
-    [Migration("20220623031755_Initial")]
-    partial class Initial
+    [Migration("20250825183721_InitialMigration")]
+    partial class InitialMigration
     {
+        /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.6")
+                .HasAnnotation("ProductVersion", "8.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1L, 1);
+            SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("TrilhaNetAzureDesafio.Models.Funcionario", b =>
                 {
@@ -30,7 +31,7 @@ namespace trilha_net_azure_desafio.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTimeOffset?>("DataAdmissao")
                         .HasColumnType("datetimeoffset");
@@ -51,6 +52,7 @@ namespace trilha_net_azure_desafio.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Salario")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");

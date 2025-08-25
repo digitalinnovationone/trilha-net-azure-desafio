@@ -29,6 +29,13 @@ public class FuncionarioController : ControllerBase
         return tableClient;
     }
 
+    [HttpGet]
+    public IActionResult ObterTodos()
+    {
+        var funcionarios = _context.Funcionarios.ToList();
+        return Ok(funcionarios);
+    }
+
     [HttpGet("{id}")]
     public IActionResult ObterPorId(int id)
     {
@@ -43,56 +50,112 @@ public class FuncionarioController : ControllerBase
     [HttpPost]
     public IActionResult Criar(Funcionario funcionario)
     {
-        _context.Funcionarios.Add(funcionario);
-        // TODO: Chamar o método SaveChanges do _context para salvar no Banco SQL
+        try
+        {
+            _context.Funcionarios.Add(funcionario);
+            _context.SaveChanges();
 
-        var tableClient = GetTableClient();
-        var funcionarioLog = new FuncionarioLog(funcionario, TipoAcao.Inclusao, funcionario.Departamento, Guid.NewGuid().ToString());
+            // Log apenas se o connection string não for para desenvolvimento
+            if (!string.IsNullOrEmpty(_connectionString) && !_connectionString.Contains("UseDevelopmentStorage=true"))
+            {
+                try
+                {
+                    var tableClient = GetTableClient();
+                    var funcionarioLog = new FuncionarioLog(funcionario, TipoAcao.Inclusao, funcionario.Departamento, Guid.NewGuid().ToString());
+                    tableClient.UpsertEntity(funcionarioLog);
+                }
+                catch (Exception ex)
+                {
+                    // Log do erro mas não falha a operação principal
+                    Console.WriteLine($"Erro ao salvar log: {ex.Message}");
+                }
+            }
 
-        // TODO: Chamar o método UpsertEntity para salvar no Azure Table
-
-        return CreatedAtAction(nameof(ObterPorId), new { id = funcionario.Id }, funcionario);
+            return CreatedAtAction(nameof(ObterPorId), new { id = funcionario.Id }, funcionario);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest($"Erro ao criar funcionário: {ex.Message}");
+        }
     }
 
     [HttpPut("{id}")]
     public IActionResult Atualizar(int id, Funcionario funcionario)
     {
-        var funcionarioBanco = _context.Funcionarios.Find(id);
+        try
+        {
+            var funcionarioBanco = _context.Funcionarios.Find(id);
 
-        if (funcionarioBanco == null)
-            return NotFound();
+            if (funcionarioBanco == null)
+                return NotFound();
 
-        funcionarioBanco.Nome = funcionario.Nome;
-        funcionarioBanco.Endereco = funcionario.Endereco;
-        // TODO: As propriedades estão incompletas
+            funcionarioBanco.Nome = funcionario.Nome;
+            funcionarioBanco.Endereco = funcionario.Endereco;
+            funcionarioBanco.Ramal = funcionario.Ramal;
+            funcionarioBanco.EmailProfissional = funcionario.EmailProfissional;
+            funcionarioBanco.Departamento = funcionario.Departamento;
+            funcionarioBanco.Salario = funcionario.Salario;
+            funcionarioBanco.DataAdmissao = funcionario.DataAdmissao;
 
-        // TODO: Chamar o método de Update do _context.Funcionarios para salvar no Banco SQL
-        _context.SaveChanges();
+            _context.Funcionarios.Update(funcionarioBanco);
+            _context.SaveChanges();
 
-        var tableClient = GetTableClient();
-        var funcionarioLog = new FuncionarioLog(funcionarioBanco, TipoAcao.Atualizacao, funcionarioBanco.Departamento, Guid.NewGuid().ToString());
+            // Log apenas se o connection string não for para desenvolvimento
+            if (!string.IsNullOrEmpty(_connectionString) && !_connectionString.Contains("UseDevelopmentStorage=true"))
+            {
+                try
+                {
+                    var tableClient = GetTableClient();
+                    var funcionarioLog = new FuncionarioLog(funcionarioBanco, TipoAcao.Atualizacao, funcionarioBanco.Departamento, Guid.NewGuid().ToString());
+                    tableClient.UpsertEntity(funcionarioLog);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Erro ao salvar log: {ex.Message}");
+                }
+            }
 
-        // TODO: Chamar o método UpsertEntity para salvar no Azure Table
-
-        return Ok();
+            return Ok();
+        }
+        catch (Exception ex)
+        {
+            return BadRequest($"Erro ao atualizar funcionário: {ex.Message}");
+        }
     }
 
     [HttpDelete("{id}")]
     public IActionResult Deletar(int id)
     {
-        var funcionarioBanco = _context.Funcionarios.Find(id);
+        try
+        {
+            var funcionarioBanco = _context.Funcionarios.Find(id);
 
-        if (funcionarioBanco == null)
-            return NotFound();
+            if (funcionarioBanco == null)
+                return NotFound();
 
-        // TODO: Chamar o método de Remove do _context.Funcionarios para salvar no Banco SQL
-        _context.SaveChanges();
+            _context.Funcionarios.Remove(funcionarioBanco);
+            _context.SaveChanges();
 
-        var tableClient = GetTableClient();
-        var funcionarioLog = new FuncionarioLog(funcionarioBanco, TipoAcao.Remocao, funcionarioBanco.Departamento, Guid.NewGuid().ToString());
+            // Log apenas se o connection string não for para desenvolvimento
+            if (!string.IsNullOrEmpty(_connectionString) && !_connectionString.Contains("UseDevelopmentStorage=true"))
+            {
+                try
+                {
+                    var tableClient = GetTableClient();
+                    var funcionarioLog = new FuncionarioLog(funcionarioBanco, TipoAcao.Remocao, funcionarioBanco.Departamento, Guid.NewGuid().ToString());
+                    tableClient.UpsertEntity(funcionarioLog);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Erro ao salvar log: {ex.Message}");
+                }
+            }
 
-        // TODO: Chamar o método UpsertEntity para salvar no Azure Table
-
-        return NoContent();
+            return NoContent();
+        }
+        catch (Exception ex)
+        {
+            return BadRequest($"Erro ao deletar funcionário: {ex.Message}");
+        }
     }
 }

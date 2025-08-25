@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: trilha-net-azure-desafio
+metadata:
+  template: trilha-net-azure-desafio@0.0.1-beta
+services:
+  api:
+    project: .
+    language: dotnet
+    host: appservice
+hooks:
+  postdeploy:
+    shell: sh
+    run: echo "Deployment completed successfully!"
