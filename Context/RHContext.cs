@@ -15,5 +15,14 @@ namespace TrilhaNetAzureDesafio.Context
         }
 
         public DbSet<Funcionario> Funcionarios { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Funcionario>(entity =>
+            {
+                entity.Property(e => e.Salario)
+                    .HasPrecision(18, 2);
+            });
+        }
     }
 }
